@@ -114,7 +114,7 @@ header .top > .theme-toggle {display:inline-flex !important;visibility:visible !
     next.disabled = index === links.length - 1;
   }
 
-  for (const gallery of document.querySelectorAll('#food-drinks, #captures, #travel')) {
+  for (const gallery of document.querySelectorAll('#captures, #travel')) {
     const galleryName = gallery.querySelector('h2').textContent.trim();
     const galleryLinks = [...gallery.querySelectorAll('figure a')];
     galleryLinks.forEach((link, position) => {
