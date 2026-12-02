@@ -22,6 +22,29 @@ header .top > .theme-toggle {display:inline-flex !important;visibility:visible !
   line-height: 1.15;
 }
 </style>
+<style>
+html[data-theme="dark"] :is(#car-book, #food-book) {
+  color-scheme: dark;
+  color: var(--ink, #e4e9f1);
+  background: #172235;
+  border-color: var(--line, #3d4d65);
+}
+html[data-theme="dark"] :is(#car-book, #food-book)::backdrop {
+  background: #080e19d9;
+}
+html[data-theme="dark"] :is(#car-book, #food-book) .book-photo {
+  background: #101827;
+}
+html[data-theme="dark"] :is(#car-book, #food-book) .book-copy {
+  background: linear-gradient(90deg, #111a29, #172235 5%);
+}
+html[data-theme="dark"] :is(#car-book, #food-book) .book-copy :is(h2, h3, p, small) {
+  color: inherit;
+}
+html[data-theme="dark"] :is(#car-book, #food-book) :is(button, hr) {
+  border-color: var(--line, #3d4d65);
+}
+</style>
 </head>
 <body>
 <header><div class="wrap top">
