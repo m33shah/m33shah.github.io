@@ -114,7 +114,7 @@ header .top > .theme-toggle {display:inline-flex !important;visibility:visible !
     next.disabled = index === links.length - 1;
   }
 
-  for (const gallery of document.querySelectorAll('#captures, #travel, #food-drinks')) {
+  for (const gallery of document.querySelectorAll('#captures, #travel')) {
     const galleryName = gallery.querySelector('h2').textContent.trim();
     const galleryLinks = [...gallery.querySelectorAll('figure a')];
     galleryLinks.forEach((link, position) => {
@@ -162,13 +162,37 @@ header .top > .theme-toggle {display:inline-flex !important;visibility:visible !
   });
 })();
 </script>
-<dialog aria-labelledby="food-book-title" id="food-book"><div class="book-top"><span>FOOD &amp; DRINKS</span><button aria-label="Close food photograph" id="food-book-close" type="button">Close ×</button></div><div class="book-spread"><div class="book-photo"><img alt="" id="food-book-image"/></div><div class="book-copy"><h2 id="food-book-title"></h2></div></div><div class="book-nav"><button id="food-book-prev" type="button">← Previous</button><button id="food-book-next" type="button">Next →</button></div></dialog>
+<dialog aria-labelledby="food-book-title" id="food-book"><div class="book-top"><span>FOOD &amp; DRINKS</span><button aria-label="Close food photograph" id="food-book-close" type="button">Close ×</button></div><div class="book-spread"><div class="book-photo"><img alt="" id="food-book-image"/></div><div class="book-copy"><h2 id="food-book-title"></h2><hr/><p id="food-book-description"></p></div></div><div class="book-nav"><button id="food-book-prev" type="button">← Previous</button><button id="food-book-next" type="button">Next →</button></div></dialog>
 <script>
 (() => {
   const book = document.getElementById('food-book');
   if (typeof book.showModal !== 'function') return;
   const links = [...document.querySelectorAll('#food-drinks figure a[aria-haspopup="dialog"]')];
   const title = document.getElementById('food-book-title');
+  const description = document.getElementById('food-book-description');
+  const descriptions = {
+    "collection-000.jpg": "Roasted chicken and green olives served with cinnamon-scented couscous and raisins.",
+    "khao-soi.jpg": "Curry noodles with chicken, crisp noodles, shallots, lime and chilli.",
+    "collection-005.jpg": "A crisp meringue shell with a soft centre, topped with cream and cherries.",
+    "collection-009.jpg": "Paella with prawns, mussels, squid, peppers and peas, served with lemon.",
+    "collection-014.jpg": "Kale and spinach orzo with cool burrata and spoonfuls of spicy ’nduja.",
+    "collection-019.jpg": "Tiger shrimp nestled in pearl couscous with tomatoes and herbs.",
+    "collection-023.jpg": "Tender squash gnudi tossed in brown butter with crisp sage and grated cheese.",
+    "collection-025.jpg": "Seared tuna with cherry tomatoes, olives and fresh herbs.",
+    "collection-029.jpg": "Linguine tossed with mussels, clams, shrimp and squid in a tomato sauce.",
+    "photograph-01.jpg": "Clams in a tomato and pepper sauce, finished with fresh herbs.",
+    "photograph-12.jpg": "A baked New York cheesecake with a golden top and a crumb crust.",
+    "photograph-17.jpg": "Gochujang-glazed chicken meatballs topped with scallions and sesame.",
+    "collection-039.jpg": "Roast chicken with miso-lime butter, finished with crisp onions, fresh chilli and herbs.",
+    "new-food-01.jpg": "Warm grilled plums with vanilla ice cream, chopped nuts and mint.",
+    "new-food-02.jpg": "Prawns in Thai red curry with rice, fresh cilantro and lime.",
+    "cocktail-new-01.jpg": "An orange-red cocktail in a sugar-rimmed coupe, garnished with dark cherries.",
+    "cocktail-new-02.jpg": "A bittersweet rum swizzle over crushed ice with grapefruit and mint.",
+    "cocktail-new-03.jpg": "An espresso martini served chilled in a stemmed glass.",
+    "cocktail-new-04.jpg": "A pink raspberry cocktail with a foamy top, served in a coupe.",
+    "bramble.jpg": "Crushed ice, lemon and blackberries in a rocks glass.",
+    "cocktail-new-06.jpg": "A layered cocktail with a vivid blue top over a red base."
+};
   const photo = document.getElementById('food-book-image');
   const close = document.getElementById('food-book-close');
   const prev = document.getElementById('food-book-prev');
@@ -179,6 +203,7 @@ header .top > .theme-toggle {display:inline-flex !important;visibility:visible !
     position = index;
     const link = links[index];
     title.textContent = link.querySelector('img').alt;
+    description.textContent = descriptions[link.pathname.split('/').pop()];
     photo.alt = title.textContent;
     photo.src = link.href;
     prev.disabled = index === 0;
