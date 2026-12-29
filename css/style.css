@@ -316,3 +316,6 @@ html[data-theme="dark"]{color-scheme:dark;--paper:#111c2c;--ink:#f0eee8;--muted:
 html[data-theme="dark"] .writing-card,html[data-theme="dark"] .tile:hover,html[data-theme="dark"] .placeholder,html[data-theme="dark"] .gallery-item a,html[data-theme="dark"] .gallery-categories a:hover,html[data-theme="dark"] .gallery-categories a:focus-visible{background:var(--surface)}
 html[data-theme="dark"] .project-card,html[data-theme="dark"] .gallery-intro,html[data-theme="dark"] .gallery-categories a{border-color:var(--line)}
 @media(max-width:720px){.top{position:relative}.theme-toggle{position:absolute;right:22px;top:20px}.top .brand{max-width:calc(100% - 100px)}}
+
+/* Keep the additional portfolio section readable on narrow screens. */
+@media(max-width:720px){.nav a{white-space:normal}}
